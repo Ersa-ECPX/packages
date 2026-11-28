@@ -133,6 +133,9 @@ install -Dpm0755 data/libexec/foundationd-worker %{buildroot}/usr/libexec/founda
 install -Dpm0755 data/libexec/foundation-bundles %{buildroot}/usr/libexec/foundation-bundles
 install -Dpm0755 data/libexec/foundation-update-notify %{buildroot}/usr/libexec/foundation-update-notify
 install -Dpm0755 data/libexec/foundation-autoupdate %{buildroot}/usr/libexec/foundation-autoupdate
+install -Dpm0755 data/libexec/foundation-devices-online %{buildroot}/usr/libexec/foundation-devices-online
+install -Dpm0644 data/systemd/foundation-devices-online.service %{buildroot}/usr/lib/systemd/system/foundation-devices-online.service
+install -Dpm0755 data/networkmanager/90-foundation-devices %{buildroot}/usr/lib/NetworkManager/dispatcher.d/90-foundation-devices
 install -Dpm0755 data/libexec/foundation-default-apps %{buildroot}/usr/libexec/foundation-default-apps
 install -Dpm0644 data/systemd/foundation-default-apps.service %{buildroot}/usr/lib/systemd/system/foundation-default-apps.service
 install -Dpm0644 data/systemd/foundation-autoupdate.service %{buildroot}/usr/lib/systemd/system/foundation-autoupdate.service
@@ -212,6 +215,9 @@ install -Dpm0644 README.md %{buildroot}/usr/share/doc/foundation/README.md
 /usr/libexec/foundation-bundles
 /usr/libexec/foundation-update-notify
 /usr/libexec/foundation-autoupdate
+/usr/libexec/foundation-devices-online
+/usr/lib/systemd/system/foundation-devices-online.service
+/usr/lib/NetworkManager/dispatcher.d/90-foundation-devices
 /usr/libexec/foundation-default-apps
 /usr/lib/systemd/system/foundation-default-apps.service
 /usr/lib/systemd/system/foundation-autoupdate.service
