@@ -1,0 +1,57 @@
+From ba157143449ca8bc9c82bfa7efde15f85d5869d3 Mon Sep 17 00:00:00 2001
+From: Ersa ECPX <packages@ersa.invalid>
+Date: Sun, 29 Nov 2026 17:07:52 +0530
+Subject: [PATCH 3/3] arm64: dts: qcom: sdm450-xiaomi-rosy: add AW87319
+ amplifier
+
+Place the AW87319 on the BLSP2 QUP4 bus used by the downstream
+Rosy tree. Route the codec speaker output through the amplifier on
+the Qualcomm sound card.
+
+---
+ .../boot/dts/qcom/sdm450-xiaomi-rosy.dts      | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sdm450-xiaomi-rosy.dts b/arch/arm64/boot/dts/qcom/sdm450-xiaomi-rosy.dts
+index 7698b88..b7b9bb5 100644
+--- a/arch/arm64/boot/dts/qcom/sdm450-xiaomi-rosy.dts
++++ b/arch/arm64/boot/dts/qcom/sdm450-xiaomi-rosy.dts
+@@ -146,6 +146,17 @@
+ 	firmware-name = "qcom/msm8953/xiaomi/rosy/a506_zap.mdt";
+ };
+ 
++&i2c_8 {
++	status = "okay";
++
++	speaker_amp: amplifier@58 {
++		compatible = "awinic,aw87319";
++		reg = <0x58>;
++		reset-gpios = <&tlmm 96 GPIO_ACTIVE_HIGH>;
++		sound-name-prefix = "Speaker Amp";
++	};
++};
++
+ &panel {
+ 	compatible = "xiaomi,rosy-panel";
+ };
+@@ -171,6 +182,17 @@
+ &sound_card {
+ 	model = "xiaomi-rosy";
+ 
++	aux-devs = <&speaker_amp>;
++	audio-routing =
++		"AMIC1", "MIC BIAS External1",
++		"AMIC2", "MIC BIAS External2",
++		"AMIC3", "MIC BIAS External1",
++		"MM_DL1", "MultiMedia1 Playback",
++		"MM_DL3", "MultiMedia3 Playback",
++		"MM_DL4", "MultiMedia4 Playback",
++		"MultiMedia2 Capture", "MM_UL2",
++		"Speaker Amp IN", "SPK_OUT";
++
+ 	pinctrl-0 = <&cdc_pdm_lines_default
+ 		     &cdc_pdm_lines_2_default
+ 		     &cdc_pdm_comp_lines_default
+-- 
+2.56.1
+
