@@ -10,8 +10,8 @@ active. The register sequence comes from the GPL downstream driver.
 ---
  sound/soc/codecs/Kconfig   |  11 ++++
  sound/soc/codecs/Makefile  |   2 +
- sound/soc/codecs/aw87319.c | 129 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 142 insertions(+)
+ sound/soc/codecs/aw87319.c | 134 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 147 insertions(+)
  create mode 100644 sound/soc/codecs/aw87319.c
 
 diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
@@ -54,7 +54,7 @@ new file mode 100644
 index 0000000..e1958b3
 --- /dev/null
 +++ b/sound/soc/codecs/aw87319.c
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,134 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * ASoC driver for the Awinic AW87319 speaker amplifier.
@@ -105,12 +105,17 @@ index 0000000..e1958b3
 +			ret = regmap_multi_reg_write(aw->regmap,
 +						     aw87319_speaker_profile,
 +						     ARRAY_SIZE(aw87319_speaker_profile));
-+		if (ret)
++		if (ret) {
++			dev_err(component->dev, "writing the speaker profile failed: %d\n", ret);
 +			gpiod_set_value_cansleep(aw->reset, 0);
++		} else {
++			dev_info(component->dev, "speaker amplifier on\n");
++		}
 +		return ret;
 +	case SND_SOC_DAPM_PRE_PMD:
 +		ret = regmap_write(aw->regmap, 0x01, 0x00);
 +		gpiod_set_value_cansleep(aw->reset, 0);
++		dev_info(component->dev, "speaker amplifier off\n");
 +		return ret;
 +	default:
 +		return -EINVAL;

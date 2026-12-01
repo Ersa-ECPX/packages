@@ -26,7 +26,7 @@
 
 Name:           kernel-msm8953
 Version:        %{kbase}
-Release:        0.5.git%{shortcommit}%{?dist}
+Release:        0.6.git%{shortcommit}%{?dist}
 Summary:        Linux kernel for Qualcomm MSM8953, SDM450 and SDM632 phones (msm8953-mainline)
 
 License:        GPL-2.0-only WITH Linux-syscall-note
@@ -105,6 +105,10 @@ while read -r dtb; do install -Dm0644 arch/arm64/boot/dts/$dtb $KDIR/dtb/$dtb; d
 /usr/lib/modules/%{krel}
 
 %changelog
+* Sun Nov 29 2026 Ersa ECPX <packages@ersa.invalid> - 7.3.0-0.6.git9e921a3
+- CONFIG_NFT_FIB_INET=m: firewalld could not load its nftables rules (reverse-path filter) and exited
+- AW87319: log when the amplifier is switched on or off, and when its profile write fails
+
 * Sun Nov 29 2026 Ersa ECPX <packages@ersa.invalid> - 7.3.0-0.5.git9e921a3
 - Rebuild: 0.4 still carried the old amplifier route (the patch edit was made in a copy the build does not read); LINEOUT_OUT is now SPK_OUT
 
