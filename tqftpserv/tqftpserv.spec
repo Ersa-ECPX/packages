@@ -5,7 +5,7 @@
 
 Name:           tqftpserv
 Version:        1.3
-Release:        1
+Release:        2
 Summary:        TFTP server over the Qualcomm IPC Router
 License:        BSD-3-Clause
 URL:            https://github.com/linux-msm/tqftpserv
@@ -24,6 +24,8 @@ Router when they load firmware, reading the files from the firmware directories 
 
 %prep
 %autosetup -n tqftpserv-%{version}
+# The script mounts persist at /mnt/persist, which does not exist on a read-only root (EROFS): mkdir fails and the modem never gets its data.
+sed -i 's|^PERSIST_MOUNT=.*|PERSIST_MOUNT="/run/tqftpserv-persist"|' populate-readwrite.sh
 
 %build
 %meson -Dsystemd-unit-prefix=%{_unitdir}/
@@ -40,5 +42,8 @@ Router when they load firmware, reading the files from the firmware directories 
 %{_unitdir}/tqftpserv-populate-readwrite.service
 
 %changelog
+* Thu Dec 03 2026 Ersa ECPX <packages@ersa.invalid> - 1.3-2
+- populate-readwrite.sh mounts persist under /run: /mnt does not exist on a read-only root
+
 * Sun Nov 29 2026 Ersa ECPX <packages@ersa.invalid> - 1.3-1
 - Initial spec, after Alpine's community/tqftpserv

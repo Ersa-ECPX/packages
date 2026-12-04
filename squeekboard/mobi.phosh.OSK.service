@@ -1,0 +1,12 @@
+[Unit]
+Description=Squeekboard on-screen keyboard
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/squeekboard
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
