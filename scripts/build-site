@@ -118,13 +118,17 @@ def parse_spec(path):
 
 def load_specs(root=ROOT):
     found = []
-    for directory in sorted(os.listdir(root)):
-        path = os.path.join(root, directory)
+    for category in sorted(os.listdir(os.path.join(root, "recipes"))):
+        path = os.path.join(root, "recipes", category)
         if not os.path.isdir(path):
             continue
-        for name in sorted(os.listdir(path)):
-            if name.endswith(".spec"):
-                found.append(parse_spec(os.path.join(path, name)))
+        for package in sorted(os.listdir(path)):
+            directory = os.path.join(path, package)
+            if not os.path.isdir(directory):
+                continue
+            for name in sorted(os.listdir(directory)):
+                if name.endswith(".spec"):
+                    found.append(parse_spec(os.path.join(directory, name)))
     return found
 
 

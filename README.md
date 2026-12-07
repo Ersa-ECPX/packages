@@ -6,13 +6,18 @@ architecture documentation) and `foundation` (the management command line, servi
 
 | Directory | Package | Source |
 | --- | --- | --- |
-| `foundation/` | `foundation`, `foundationd`, `foundation-installer` (one spec) | the tag `v<Version>` of the `foundation` repository (`Source0` is its GitHub archive) |
-| `ersa-boot-splash/` | `ersa-boot-splash` (Plymouth theme) | in this directory (`SOURCES/`); the logo PNGs are rendered from `SOURCES/ersa-logo.svg` and `ersa-dark-logo.svg` at build time; two Plymouth themes, `ersa` and `ersa-dark` |
-| `ersa-bluetooth/` | `ersa-bluetooth` (compiled) | GitHub archive of the commit pinned in `%global commit` (`Ersa-ECPX/ersa-bluetooth`) |
-| `ersa-dialer/` | `ersa-dialer` (compiled) | GitHub archive of the commit pinned in `%global commit` (`Ersa-ECPX/Dialer`) |
+| `recipes/core/` | Foundation and boot splash | release tag or local sources |
+| `recipes/apps/` | Dialer and keyboard | pinned upstream commits |
+| `recipes/services/` | Bluetooth and phone services | pinned upstream commits |
+| `recipes/audio/` | Board audio profiles | pinned upstream commits |
+| `recipes/boot/` | Board boot image assembly | pinned U-Boot, TF-A, imx-mkimage and checked DDR firmware |
+| `recipes/kernel/` | Device kernels | pinned upstream commits and configuration |
+| `recipes/firmware/` | SoC, radio and board firmware | pinned archives and license files |
 
 `ersa-logo.svg` and `ersa-dark-logo.svg` are copies of `branding/ersa-mark-light.svg` and `ersa-mark-dark.svg` in
 `ecp-mkosi`, which stays the logos' master; copy them again when the logo changes. Package descriptions say "Ersa Compute Platform"; `ECP` is only for code.
+
+The NXP and Broadcom firmware recipes carry their license files. Review redistribution rights before including these RPMs in a public repository; building them locally does not publish the binaries.
 
 ## Building
 
@@ -33,7 +38,7 @@ foundation unit tests), copies the RPMs and source RPMs to one directory, and ru
 foundation refuses to use it (`foundation` requires a valid detached signature of `repomd.xml`).
 
 Releasing a new `foundation`: tag `v<Version>` in the `foundation` repository, bump `Version:` and `Release:` in
-`foundation/foundation.spec` here, push. A compiled package is updated by changing its pinned `%global commit`.
+`recipes/core/foundation/foundation.spec` here, push. A compiled package is updated by changing its pinned `%global commit`.
 
 ## Publishing: pkgs-compute.ersa.dev (planned, not yet run)
 

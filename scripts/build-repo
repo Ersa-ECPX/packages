@@ -50,19 +50,20 @@ command -v rsvg-convert >/dev/null || retry zypper --non-interactive install --n
 mkdir -p "$work"/{SOURCES,RPMS,SRPMS,BUILD,BUILDROOT} "$out"
 
 # Plymouth cannot load SVG: render the logo PNGs from the SVG in the package sources.
-splash="$root/ersa-boot-splash/SOURCES"
+splash="$root/recipes/core/ersa-boot-splash/SOURCES"
 rsvg-convert --width 160 --height 160 --keep-aspect-ratio "$splash/ersa-logo.svg" -o "$splash/ersa-logo.png"
 rsvg-convert --width 320 --height 320 --keep-aspect-ratio "$splash/ersa-logo.svg" -o "$splash/ersa-logo@2x.png"
 # The dark theme uses the light-coloured mark (ersa-dark-logo.svg), which reads on a dark background.
 rsvg-convert --width 160 --height 160 --keep-aspect-ratio "$splash/ersa-dark-logo.svg" -o "$splash/ersa-dark-logo.png"
 rsvg-convert --width 320 --height 320 --keep-aspect-ratio "$splash/ersa-dark-logo.svg" -o "$splash/ersa-dark-logo@2x.png"
 
-for spec in "$root"/*/*.spec; do
+for spec in "$root"/recipes/*/*/*.spec; do
   pkg="$(basename "$(dirname "$spec")")"
   [[ -z "${ONLY:-}" || " $ONLY " == *" $pkg "* ]] || continue
   echo "== $pkg" >&2
   src="$work/SOURCES"
   rm -rf "$src"; mkdir -p "$src"
+  find "$(dirname "$spec")" -maxdepth 1 -type f ! -name '*.spec' -exec cp {} "$src/" \;
   [[ -d "$(dirname "$spec")/SOURCES" ]] && cp -a "$(dirname "$spec")/SOURCES/." "$src/"
   [[ -n "${SOURCES_DIR:-}" ]] && cp -a "$SOURCES_DIR/." "$src/"
   # Download what is still missing (Source0 URLs of ersa-bluetooth, ersa-dialer, foundation).

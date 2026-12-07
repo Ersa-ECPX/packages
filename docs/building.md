@@ -16,7 +16,7 @@ repository signature.
 
 ## Releasing a new `foundation`
 
-Tag `v<Version>` in the `foundation` repository, bump `Version:` and `Release:` in `foundation/foundation.spec` here, push. A compiled
+Tag `v<Version>` in the `foundation` repository, bump `Version:` and `Release:` in `recipes/core/foundation/foundation.spec` here, push. A compiled
 package (`ersa-bluetooth`, `ersa-dialer`) is updated by changing its pinned `%global commit`.
 
 ## The packages
