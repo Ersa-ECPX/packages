@@ -9,10 +9,10 @@ repository implement.
   there, so an old version is always one link away.
 - **This site holds the current repository.** After a release, a workflow downloads its RPMs, signs them, builds the repository
   metadata and deploys the result with GitHub Pages. Only the newest release is in `/repo/`.
-- **The wiki and the API reference are built at the same time.** `/wiki/` is the platform documentation (the Markdown of
-  `ecp-mkosi` plus the `foundation` README, by `ecp-mkosi/scripts/build-wiki`). `/wiki/api/` is Doxygen over the sources of
-  `ersa-bluetooth` and the Dialer at the commits their specs pin (`docs/doxygen/Doxyfile`). Both come from the public
-  repositories as they are when a release is published, so a release always carries current documentation.
+- **The API reference is built at the same time.** `/wiki/api/` is Doxygen over the sources of `ersa-bluetooth` and the Dialer at the
+  commits their specs pin (`docs/doxygen/Doxyfile`), taken from the public repositories as they are when a release is published.
+  The platform documentation (the Markdown of `ecp-mkosi` plus the `foundation` README) lives on its own site, built by the `docs`
+  workflow of `ecp-mkosi`; `/wiki/` here is only a redirect to it, written by `pages.yml`.
 - **The RPMs are built by hand, in a container** (`scripts/build-repo-podman`, openSUSE Tumbleweed), because the CI build never worked:
   the first runs failed on mirror problems and it was removed. The container takes its packages from openSUSE's own build servers
   (`OPENSUSE_MIRROR`), not from the download.opensuse.org redirector, which once sent a build to a mirror that was mid-sync.
@@ -51,7 +51,7 @@ tag that first and bump `Version:` here; `ersa-bluetooth` and `ersa-dialer` buil
 
 - The C++ code has no Doxygen comments yet, so `/wiki/api/` shows structure (files, classes, include graphs) and the Markdown
   documents, not prose. It fills in as `///` comments are written.
-- The wiki and the API reference are not part of a release's files; they are rebuilt from the repositories each time.
+- The API reference is not part of a release's files; it is rebuilt from the repositories each time. The documentation site is published by `ecp-mkosi`, not from here.
 
 - Only the newest release is a repository. A system that needs an older version installs the file from its release.
 - The site is rebuilt from scratch each time; there is no history of the site itself, only of the releases.

@@ -43,7 +43,7 @@ Releasing a new `foundation`: tag `v<Version>` in the `foundation` repository, b
 ## Publishing: pkgs-compute.ersa.dev (planned, not yet run)
 
 The packages are published at **https://pkgs-compute.ersa.dev** (GitHub Pages): a page for each package, the current signed RPM
-repository, the platform wiki at `/wiki/` and the C++ API reference at `/wiki/api/` (the same layout as pkgs-wearables.ersa.dev).
+repository, a redirect from `/wiki/` to the platform documentation site and the C++ API reference at `/wiki/api/` (the same layout as pkgs-wearables.ersa.dev).
 Each upload is also kept as a GitHub release with its files, so every older version stays downloadable and the package pages
 link them. The packages are built by hand in a Tumbleweed container (the CI build never worked and was removed):
 

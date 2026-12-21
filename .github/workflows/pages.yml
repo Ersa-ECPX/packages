@@ -60,14 +60,19 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: scripts/build-site site --rpms rpms --repo "$GITHUB_REPOSITORY" --cname pkgs-compute.ersa.dev --wiki
 
-      # The wiki (/wiki/) is the platform's documentation: the Markdown of ecp-mkosi plus the foundation README, built by
-      # ecp-mkosi's own generator. The C++ API reference (/wiki/api/) is Doxygen over the sources the specs pin. Both are
-      # taken from the public repositories at publish time, so a release always carries current documentation.
-      - name: Build the wiki
+      # The platform documentation is its own site now, built from the Markdown of ecp-mkosi and the foundation README by
+      # ecp-mkosi's docs workflow (GitHub Pages of that repository). /wiki/ here only points to it, so old links keep working.
+      # The C++ API reference (/wiki/api/) is Doxygen over the sources the specs pin, taken from the public repositories at publish time.
+      - name: Point /wiki/ to the documentation site
         run: |
-          git clone --depth 1 https://github.com/Ersa-ECPX/ecp-mkosi.git src/ecp-mkosi
-          git clone --depth 1 https://github.com/Ersa-ECPX/foundation.git src/ecp-mkosi/foundation
-          src/ecp-mkosi/scripts/build-wiki "$PWD/site/wiki/index.html"
+          mkdir -p site/wiki
+          cat > site/wiki/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Ersa Compute Platform documentation</title>
+          <meta http-equiv="refresh" content="0; url=https://ersa-ecpx.github.io/ecp-mkosi/">
+          <p>The documentation moved: <a href="https://ersa-ecpx.github.io/ecp-mkosi/">Ersa Compute Platform documentation</a>.</p>
+          HTML
 
       - name: Build the C++ API reference
         run: |
