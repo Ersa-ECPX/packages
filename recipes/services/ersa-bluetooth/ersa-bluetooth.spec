@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      51858bc03a3625d6d5713eacfe9fa9a58c5df951
+%global commit      c7e6d8b00f4538e2035800c2c688f4694393a93d
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 # Run the regression tests (needs dbus-run-session): rpmbuild --with check
@@ -90,5 +90,8 @@ install -Dpm0644 config/wireplumber/99-ersa-bluetooth.conf \
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 22 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gitc7e6d8b
+- Build commit c7e6d8b: one ring announced as several call objects is one incoming call, and a call ends when the last object is removed
+
 * Wed Nov 04 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git51858bc
 - Initial RPM of ersa-bluetooth at commit 51858bc
