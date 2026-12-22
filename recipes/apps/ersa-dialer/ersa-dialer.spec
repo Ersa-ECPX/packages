@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      0605858a8c1252d73a1904b043cbd6af96ad890e
+%global commit      9714891db358262ea51c3557a0271f2008a9b330
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           ersa-dialer
@@ -49,7 +49,7 @@ contacts and call history, and handles incoming calls with native notifications.
 # Skip the `database` test: it asserts that default contacts are seeded, but upstream commit
 # e952e6d ("remove default contacts") removed the seeding without updating the test.
 # Remove this exclusion once tests/test-database.cpp is fixed upstream.
-%meson_test json-parsing 'Validate desktop file' 'Validate appstream file'
+%meson_test json-parsing bus-selection 'Validate desktop file' 'Validate appstream file'
 
 %files
 %license COPYING
@@ -61,5 +61,8 @@ contacts and call history, and handles incoming calls with native notifications.
 %{_datadir}/icons/hicolor/symbolic/apps/dev.ersa.Dialer-symbolic.svg
 
 %changelog
+* Tue Dec 22 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git9714891
+- Update to commit 9714891: use the session bus when the Bluetooth service is not on the system bus
+
 * Wed Nov 04 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git0605858
 - Initial RPM of the Ersa dialer at commit 0605858
