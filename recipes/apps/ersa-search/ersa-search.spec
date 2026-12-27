@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      e6365d9f137652fa3d9f56561de478362a4c91db
+%global commit      95816108b0edbae49e6bf516c0cd931162b4622a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
@@ -30,6 +30,8 @@ Requires:       gnome-shell
 # The "llama" command that runs the local model. The model itself is downloaded at setup.
 Requires:       llamacpp
 Requires:       python3
+# The login screen's settings are compiled where the package is installed.
+Requires(post): dconf
 # pw-record and pw-play, for voice
 Recommends:     pipewire-tools
 # Reading and replacing the selection from the keyboard shortcut
@@ -64,6 +66,13 @@ for name in music-note skip-back play pause skip-forward arrow; do
     install -m644 integrations/gnome/icons/ersa-$name-symbolic.svg $lock/icons/
 done
 
+# The login screen. Its dconf profile may already belong to someone else, so
+# %%post sees to that instead of the package.
+DESTDIR=%{buildroot} sh scripts/install-gdm.sh
+rm %{buildroot}%{_sysconfdir}/dconf/profile/gdm
+printf "\n[org/gnome/desktop/background]\npicture-uri='file:///usr/share/backgrounds/ersa/ersa-dark.png'\npicture-uri-dark='file:///usr/share/backgrounds/ersa/ersa-dark.png'\n" \
+    >> %{buildroot}%{_sysconfdir}/dconf/db/gdm.d/50-ersa
+
 install -d %{buildroot}%{_datadir}/icons
 cp -r data/icon-theme/Ersa data/icon-theme/Ersa-Line %{buildroot}%{_datadir}/icons/
 
@@ -85,11 +94,27 @@ sed 's/^Exec=.*/& --background/' data/dev.ersa.search.desktop \
 %check
 cargo test --release --locked
 
+%post
+profile=%{_sysconfdir}/dconf/profile/gdm
+if [ ! -f $profile ]; then
+    mkdir -p %{_sysconfdir}/dconf/profile
+    printf '# Written by Ersa\nuser-db:user\nsystem-db:gdm\nfile-db:%{_datadir}/gdm/greeter-dconf-defaults\n' > $profile
+elif ! grep -q '^system-db:gdm$' $profile; then
+    sed -i '/^user-db:/a system-db:gdm' $profile
+fi
+dconf update || :
+
+%postun
+[ $1 -gt 0 ] || dconf update || :
+
 %files
 %doc README.md
 %{_bindir}/ersa-search
 %{extensions}/search@ersa.dev/
 %{extensions}/lock@ersa.dev/
+%{extensions}/gdm@ersa.dev/
+%dir %{_sysconfdir}/dconf/db/gdm.d
+%config %{_sysconfdir}/dconf/db/gdm.d/50-ersa
 %{_datadir}/icons/Ersa/
 %{_datadir}/icons/Ersa-Line/
 %{_datadir}/ersa-search/
@@ -101,5 +126,5 @@ cargo test --release --locked
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
-* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gite6365d9
+* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git9581610
 - Initial RPM
