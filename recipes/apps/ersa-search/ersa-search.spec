@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      6a08df429d46631c17ae525c4b1be61ecb3c41ce
+%global commit      ad04f99d3ac868550b8df1e21d5c8115e88f4444
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
@@ -76,9 +76,9 @@ install -Dm644 data/intelligence.page.json %{buildroot}%{_datadir}/foundation/pa
 install -d %{buildroot}%{_datadir}/dbus-1/services %{buildroot}%{_datadir}/applications %{buildroot}%{_sysconfdir}/xdg/autostart
 sed 's|^Exec=ersa-search|Exec=%{_bindir}/ersa-search|' data/org.ersa.Intelligence1.service \
     > %{buildroot}%{_datadir}/dbus-1/services/org.ersa.Intelligence1.service
-install -m644 data/net.ersa.search.desktop %{buildroot}%{_datadir}/applications/
-sed 's/^Exec=.*/& --background/' data/net.ersa.search.desktop \
-    > %{buildroot}%{_sysconfdir}/xdg/autostart/net.ersa.search.desktop
+install -m644 data/dev.ersa.search.desktop %{buildroot}%{_datadir}/applications/
+sed 's/^Exec=.*/& --background/' data/dev.ersa.search.desktop \
+    > %{buildroot}%{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %check
 cargo test --release --locked
@@ -95,9 +95,9 @@ cargo test --release --locked
 %dir %{_datadir}/foundation/pages.d
 %{_datadir}/foundation/pages.d/intelligence.json
 %{_datadir}/dbus-1/services/org.ersa.Intelligence1.service
-%{_datadir}/applications/net.ersa.search.desktop
-%{_sysconfdir}/xdg/autostart/net.ersa.search.desktop
+%{_datadir}/applications/dev.ersa.search.desktop
+%{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
-* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git6a08df4
+* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gitad04f99
 - Initial RPM
