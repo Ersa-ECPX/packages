@@ -1,0 +1,103 @@
+# Pinned source: the build script exports exactly this commit with `git archive`.
+%global commit      6a08df429d46631c17ae525c4b1be61ecb3c41ce
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+%global debug_package %{nil}
+%global extensions  %{_datadir}/gnome-shell/extensions
+
+Name:           ersa-search
+Version:        0.1.0
+Release:        1.git%{shortcommit}%{?dist}
+Summary:        Ersa Search, Ersa Intelligence and the Ersa desktop for GNOME Shell
+
+License:        GPL-3.0-or-later
+URL:            https://github.com/Ersa-ECPX/ersa-search
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+
+# Crates come from crates.io during the build, at the versions in Cargo.lock.
+BuildRequires:  cargo >= 1.85
+BuildRequires:  rust >= 1.85
+BuildRequires:  gcc
+BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(libadwaita-1) >= 1.5
+BuildRequires:  pkgconfig(gio-unix-2.0)
+# glib-compile-schemas
+BuildRequires:  glib2-devel
+
+Requires:       curl
+Requires:       gnome-shell
+# The "llama" command that runs the local model. The model itself is downloaded at setup.
+Requires:       llamacpp
+Requires:       python3
+# pw-record and pw-play, for voice
+Recommends:     pipewire-tools
+# Reading and replacing the selection from the keyboard shortcut
+Recommends:     python3-gobject
+
+%description
+A search bar and launcher, the Ersa bar, dock, panels, widgets and lock screen as
+GNOME Shell extensions, and Ersa Intelligence, a D-Bus service that answers with a
+model on this computer or, if chosen, with the person's ChatGPT plan. No model is
+included: the local one is downloaded when Intelligence is set up.
+
+%prep
+%autosetup -n %{name}-%{commit}
+
+%build
+cargo build --release --locked
+
+%install
+install -Dm755 target/release/ersa-search %{buildroot}%{_bindir}/ersa-search
+
+search=%{buildroot}%{extensions}/search@ersa.dev
+install -d $search/icons $search/schemas
+install -m644 integrations/gnome/metadata.json integrations/gnome/*.js integrations/gnome/stylesheet.css $search/
+install -m644 integrations/gnome/icons/*.svg $search/icons/
+install -m644 integrations/gnome/schemas/*.gschema.xml $search/schemas/
+glib-compile-schemas $search/schemas
+
+lock=%{buildroot}%{extensions}/lock@ersa.dev
+install -d $lock/icons
+install -m644 integrations/gnome-lock/* $lock/
+for name in music-note skip-back play pause skip-forward arrow; do
+    install -m644 integrations/gnome/icons/ersa-$name-symbolic.svg $lock/icons/
+done
+
+install -d %{buildroot}%{_datadir}/icons
+cp -r data/icon-theme/Ersa data/icon-theme/Ersa-Line %{buildroot}%{_datadir}/icons/
+
+share=%{buildroot}%{_datadir}/ersa-search
+install -d $share/scripts $share/data/systemd
+install -m755 scripts/setup-intelligence.sh scripts/setup-piper.sh $share/scripts/
+install -m644 scripts/piper-service.py $share/scripts/
+install -m644 data/systemd/ersa-piper.* $share/data/systemd/
+
+# Deck shows the settings page, so the standalone settings app gets no launcher.
+install -Dm644 data/intelligence.page.json %{buildroot}%{_datadir}/foundation/pages.d/intelligence.json
+install -d %{buildroot}%{_datadir}/dbus-1/services %{buildroot}%{_datadir}/applications %{buildroot}%{_sysconfdir}/xdg/autostart
+sed 's|^Exec=ersa-search|Exec=%{_bindir}/ersa-search|' data/org.ersa.Intelligence1.service \
+    > %{buildroot}%{_datadir}/dbus-1/services/org.ersa.Intelligence1.service
+install -m644 data/net.ersa.search.desktop %{buildroot}%{_datadir}/applications/
+sed 's/^Exec=.*/& --background/' data/net.ersa.search.desktop \
+    > %{buildroot}%{_sysconfdir}/xdg/autostart/net.ersa.search.desktop
+
+%check
+cargo test --release --locked
+
+%files
+%doc README.md
+%{_bindir}/ersa-search
+%{extensions}/search@ersa.dev/
+%{extensions}/lock@ersa.dev/
+%{_datadir}/icons/Ersa/
+%{_datadir}/icons/Ersa-Line/
+%{_datadir}/ersa-search/
+%dir %{_datadir}/foundation
+%dir %{_datadir}/foundation/pages.d
+%{_datadir}/foundation/pages.d/intelligence.json
+%{_datadir}/dbus-1/services/org.ersa.Intelligence1.service
+%{_datadir}/applications/net.ersa.search.desktop
+%{_sysconfdir}/xdg/autostart/net.ersa.search.desktop
+
+%changelog
+* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git6a08df4
+- Initial RPM
