@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      ad04f99d3ac868550b8df1e21d5c8115e88f4444
+%global commit      e6365d9f137652fa3d9f56561de478362a4c91db
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
@@ -10,6 +10,8 @@ Release:        1.git%{shortcommit}%{?dist}
 Summary:        Ersa Search, Ersa Intelligence and the Ersa desktop for GNOME Shell
 
 License:        GPL-3.0-or-later
+# x86 only for now.
+ExclusiveArch:  x86_64
 URL:            https://github.com/Ersa-ECPX/ersa-search
 Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
@@ -99,5 +101,5 @@ cargo test --release --locked
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
-* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gitad04f99
+* Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gite6365d9
 - Initial RPM
