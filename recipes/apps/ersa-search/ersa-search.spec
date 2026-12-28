@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      5cf4c58a7590e16f1ac0c3e1edd65693b26d2a31
+%global commit      5b9ada13cf9bea8520ab015159a88ebeaa5fc4ee
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
@@ -126,5 +126,7 @@ dconf update || :
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
+* Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git5b9ada1
+- Whole-card notification stacks, the month beside them, and the model chosen at setup
 * Sun Dec 27 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git5cf4c58
 - Initial RPM
