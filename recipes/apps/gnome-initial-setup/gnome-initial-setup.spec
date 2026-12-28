@@ -1,14 +1,12 @@
 # openSUSE Tumbleweed's gnome-initial-setup spec (MIT, Copyright (c) SUSE LLC and contributors), building Ersa's
 # fork instead. It keeps the package name, so its higher release replaces openSUSE's in the image.
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      dda3d069840d3a69c2d34cc867c766bcad070743
+%global commit      a9b52b9f4d547b57bb44e85ad3524b21892841c0
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           gnome-initial-setup
 Version:        51.1
-Release:        101.git%{shortcommit}%{?dist}
-# x86 only for now.
-ExclusiveArch:  x86_64
+Release:        102.git%{shortcommit}%{?dist}
 Summary:        GNOME Initial Setup Assistant
 License:        GPL-2.0-or-later
 Group:          System/GUI/GNOME
@@ -124,6 +122,8 @@ Translations of the GNOME Initial Setup Assistant.
 %files lang -f %{name}.lang
 
 %changelog
+* Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 51.1-102.gita9b52b9
+- Fits narrow and low screens; built for every architecture
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 51.1-101.gitdda3d06
 - Buttons stay in place; only the page between them scrolls
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 51.1-100.git244001d
