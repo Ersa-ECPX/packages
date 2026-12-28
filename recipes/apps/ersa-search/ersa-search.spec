@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      9018bc3e0183dfdf79bbed6a968ca5ae4282cf43
+%global commit      996f8a7fa90892b17205e0620eb3b88239144696
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
@@ -126,6 +126,8 @@ dconf update || :
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
+* Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git996f8a7
+- Calendar panel stays above the bar
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git9018bc3
 - The month itself in the widget gallery
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git5b9ada1
