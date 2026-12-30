@@ -1,12 +1,12 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      47c2c352825658f890020cc31bb65aba40259a9f
+%global commit      e9e98d9745f9e6088a15892589220c3e207f77cc
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
 
 Name:           ersa-search
 Version:        0.1.0
-Release:        2.git%{shortcommit}%{?dist}
+Release:        3.git%{shortcommit}%{?dist}
 Summary:        Ersa Search, Ersa Intelligence and the Ersa desktop for GNOME Shell
 
 License:        GPL-3.0-or-later
@@ -35,6 +35,8 @@ Requires:       python3
 Requires(post): dconf
 # pw-record and pw-play, for voice
 Requires:       pipewire-tools
+Requires:       speech-dispatcher
+Requires:       speech-dispatcher-module-espeak
 # Online Accounts task lists and keyboard selection
 Requires:       python3-gobject
 Requires:       typelib-1_0-ECal-2_0
@@ -85,7 +87,9 @@ cp -r data/icon-theme/Ersa data/icon-theme/Ersa-Line %{buildroot}%{_datadir}/ico
 share=%{buildroot}%{_datadir}/ersa-search
 install -d $share/scripts $share/data/systemd
 install -m755 scripts/setup-intelligence.sh scripts/setup-piper.sh $share/scripts/
-install -m644 scripts/piper-service.py $share/scripts/
+install -m644 scripts/piper-service.py scripts/ersa-speech.py scripts/setup-accessibility.py $share/scripts/
+printf '#!/bin/sh\nexec python3 %{_datadir}/ersa-search/scripts/setup-accessibility.py\n' > %{buildroot}%{_bindir}/ersa-setup-accessibility
+chmod 755 %{buildroot}%{_bindir}/ersa-setup-accessibility
 install -m644 data/systemd/ersa-piper.* $share/data/systemd/
 
 # Deck shows the settings page, so the standalone settings app gets no launcher.
@@ -116,6 +120,7 @@ dconf update || :
 %files
 %doc README.md
 %{_bindir}/ersa-search
+%{_bindir}/ersa-setup-accessibility
 %{extensions}/search@ersa.dev/
 %{extensions}/lock@ersa.dev/
 %{extensions}/gdm@ersa.dev/
@@ -132,6 +137,9 @@ dconf update || :
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
+* Wed Dec 30 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-3.gite9e98d9
+- Add hands-free chat with a live microphone meter
+- Provide an optional Piper voice for Speech Dispatcher with ersa-setup-accessibility
 * Wed Dec 30 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-2.git47c2c35
 - Add live desktop widgets and multilingual TinyASR voice input
 - Include the Online Accounts task helper and its runtime dependencies
