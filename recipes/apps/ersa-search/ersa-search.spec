@@ -1,12 +1,12 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      f16c6907d8d916e1c172f5c895c24096c97be161
+%global commit      47c2c352825658f890020cc31bb65aba40259a9f
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
 
 Name:           ersa-search
 Version:        0.1.0
-Release:        1.git%{shortcommit}%{?dist}
+Release:        2.git%{shortcommit}%{?dist}
 Summary:        Ersa Search, Ersa Intelligence and the Ersa desktop for GNOME Shell
 
 License:        GPL-3.0-or-later
@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  glib2-devel
 
 Requires:       curl
+Requires:       gzip
 Requires:       gnome-shell
 # The "llama" command that runs the local model. The model itself is downloaded at setup.
 Requires:       llamacpp
@@ -33,9 +34,12 @@ Requires:       python3
 # The login screen's settings are compiled where the package is installed.
 Requires(post): dconf
 # pw-record and pw-play, for voice
-Recommends:     pipewire-tools
-# Reading and replacing the selection from the keyboard shortcut
-Recommends:     python3-gobject
+Requires:       pipewire-tools
+# Online Accounts task lists and keyboard selection
+Requires:       python3-gobject
+Requires:       typelib-1_0-ECal-2_0
+Requires:       typelib-1_0-EDataServer-1_2
+Requires:       typelib-1_0-ICalGLib-4_0
 
 %description
 A search bar and launcher, the Ersa bar, dock, panels, widgets and lock screen as
@@ -55,6 +59,7 @@ install -Dm755 target/release/ersa-search %{buildroot}%{_bindir}/ersa-search
 search=%{buildroot}%{extensions}/search@ersa.dev
 install -d $search/icons $search/schemas
 install -m644 integrations/gnome/metadata.json integrations/gnome/*.js integrations/gnome/stylesheet.css $search/
+install -m644 integrations/gnome/widget-tasks.py $search/
 install -m644 integrations/gnome/icons/*.svg $search/icons/
 install -m644 integrations/gnome/schemas/*.gschema.xml $search/schemas/
 glib-compile-schemas $search/schemas
@@ -63,7 +68,8 @@ lock=%{buildroot}%{extensions}/lock@ersa.dev
 install -d $lock/icons
 install -m644 integrations/gnome-lock/* $lock/
 for name in music-note skip-back play pause skip-forward arrow; do
-    install -m644 integrations/gnome/icons/ersa-$name-symbolic.svg $lock/icons/
+    install -m644 integrations/gnome/widget-tasks.py $search/
+install -m644 integrations/gnome/icons/ersa-$name-symbolic.svg $lock/icons/
 done
 
 # The login screen. Its dconf profile may already belong to someone else, so
@@ -126,6 +132,9 @@ dconf update || :
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
+* Wed Dec 30 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-2.git47c2c35
+- Add live desktop widgets and multilingual TinyASR voice input
+- Include the Online Accounts task helper and its runtime dependencies
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gitf16c690
 - Hide Ersa Intelligence features while it is turned off
 * Mon Dec 28 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git996f8a7
