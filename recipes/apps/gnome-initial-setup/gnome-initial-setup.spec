@@ -1,12 +1,12 @@
 # openSUSE Tumbleweed's gnome-initial-setup spec (MIT, Copyright (c) SUSE LLC and contributors), building Ersa's
 # fork instead. It keeps the package name, so its higher release replaces openSUSE's in the image.
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      a9b52b9f4d547b57bb44e85ad3524b21892841c0
+%global commit      f6a04c560bbecc16d1952fd1af1fa26ecdd6477b
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           gnome-initial-setup
 Version:        51.1
-Release:        102.git%{shortcommit}%{?dist}
+Release:        103.git%{shortcommit}%{?dist}
 Summary:        GNOME Initial Setup Assistant
 License:        GPL-2.0-or-later
 Group:          System/GUI/GNOME
@@ -54,6 +54,7 @@ Requires:       gnome-getting-started-docs
 # Ersa ID signs in with "foundation identity login" and fetches the account picture with curl.
 Requires:       curl
 Requires:       foundation
+Requires:       orca
 
 %description
 Initial assistant, helping you to get the system up and running.

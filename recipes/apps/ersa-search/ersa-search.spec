@@ -1,12 +1,12 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      e9e98d9745f9e6088a15892589220c3e207f77cc
+%global commit      07ab63b68ad134f0d091050c62e4c530183d438e
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global debug_package %{nil}
 %global extensions  %{_datadir}/gnome-shell/extensions
 
 Name:           ersa-search
 Version:        0.1.0
-Release:        3.git%{shortcommit}%{?dist}
+Release:        4.git%{shortcommit}%{?dist}
 Summary:        Ersa Search, Ersa Intelligence and the Ersa desktop for GNOME Shell
 
 License:        GPL-3.0-or-later
@@ -137,6 +137,8 @@ dconf update || :
 %{_sysconfdir}/xdg/autostart/dev.ersa.search.desktop
 
 %changelog
+* Wed Dec 30 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-4.git07ab63b
+- Set up the optional Ersa accessibility voice at first sign-in
 * Wed Dec 30 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-3.gite9e98d9
 - Add hands-free chat with a live microphone meter
 - Provide an optional Piper voice for Speech Dispatcher with ersa-setup-accessibility
