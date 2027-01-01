@@ -1,5 +1,5 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      c7e6d8b00f4538e2035800c2c688f4694393a93d
+%global commit      980c69c8aa54e703b08beae7e929c8682f6457cf
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 # Run the regression tests (needs dbus-run-session): rpmbuild --with check
@@ -7,7 +7,7 @@
 
 Name:           ersa-bluetooth
 Version:        0.1.0
-Release:        1.git%{shortcommit}%{?dist}
+Release:        2.git%{shortcommit}%{?dist}
 Summary:        BlueZ D-Bus bridge with AVRCP, HFP, PBAP and Apple ANCS notifications
 
 # The upstream PKGBUILD declares license=('unknown') and the repository has no LICENSE file.
@@ -90,6 +90,9 @@ install -Dpm0644 config/wireplumber/99-ersa-bluetooth.conf \
 %{_datadir}/%{name}/
 
 %changelog
+* Tue Dec 29 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-2.git980c69c
+- Show one alert per call and suppress repeated notifications
+
 * Tue Dec 22 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.gitc7e6d8b
 - Build commit c7e6d8b: one ring announced as several call objects is one incoming call, and a call ends when the last object is removed
 

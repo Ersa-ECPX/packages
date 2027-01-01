@@ -1,10 +1,10 @@
 # Pinned source: the build script exports exactly this commit with `git archive`.
-%global commit      9714891db358262ea51c3557a0271f2008a9b330
+%global commit      bc1fffbda292ead67521d01a1602ea977e2c2429
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           ersa-dialer
 Version:        0.1.0
-Release:        1.git%{shortcommit}%{?dist}
+Release:        2.git%{shortcommit}%{?dist}
 Summary:        Phone dialer for GNOME, a client of ersa-bluetooth
 
 License:        GPL-3.0-or-later
@@ -61,6 +61,9 @@ contacts and call history, and handles incoming calls with native notifications.
 %{_datadir}/icons/hicolor/symbolic/apps/dev.ersa.Dialer-symbolic.svg
 
 %changelog
+* Tue Dec 29 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-2.gitbc1fffb
+- Send the call notification only when it changes
+
 * Tue Dec 22 2026 Ersa Compute Platform <ecp@ersa.local> - 0.1.0-1.git9714891
 - Update to commit 9714891: use the session bus when the Bluetooth service is not on the system bus
 
